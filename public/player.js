@@ -17,6 +17,7 @@ class WinampPlayer {
     this.visualizerCtx = null;
     this.audioData = null; // Pre-computed frequency data
     this.lyricsRequestId = 0;
+    this.autoplayGeneration = 0;
     this.animationFrameId = null;
     
     this.initElements();
@@ -107,6 +108,7 @@ class WinampPlayer {
     this.currentPlaylist = playlist.songs;
     this.currentAlbum = playlist;
     this.currentTrackIndex = 0;
+    this.autoplayGeneration++;
     this.updateSongsList();
     this.updateAlbumArt();
 
@@ -117,9 +119,11 @@ class WinampPlayer {
   }
 
   startAutoplay() {
+    const generation = this.autoplayGeneration;
     // Play immediately - audio src is already loaded from selectAlbum
     // Add small delay to ensure fetchPlayCount has completed
     setTimeout(() => {
+      if (generation !== this.autoplayGeneration) return;
       this.audio.muted = true; // Ensure muted for autoplay policy
       this.audio.play().then(() => {
         this.audio.muted = false; // Unmute once playing
@@ -292,15 +296,9 @@ class WinampPlayer {
       this.loadTrack(0);
       this.play();
       this.updateSongsList();
-    } else if (this.currentTrackIndex < this.currentPlaylist.length - 1) {
-      // Normal playback advances until the final track, then stops.
-      this.nextTrack();
     } else {
-      this.audio.pause();
-      this.isPlaying = false;
-      this.playBtn.textContent = '▶';
-      this.updateProgress();
-      this.updateSongsList();
+      // Normal - play next
+      this.nextTrack();
     }
   }
 
