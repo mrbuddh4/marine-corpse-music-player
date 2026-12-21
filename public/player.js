@@ -477,6 +477,8 @@ function initPrankModal() {
       if (progress > 100) progress = 100;
       
       prankProgressFill.style.width = progress + '%';
+      const label = document.getElementById('prankProgressLabel');
+      if (label) label.textContent = `Installing virus.exe (${Math.round(progress)}%)`;
       
       if (progress >= 100) {
         clearInterval(interval);
