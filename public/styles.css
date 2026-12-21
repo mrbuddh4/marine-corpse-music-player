@@ -21,7 +21,7 @@ body {
 }
 
 .main-window {
-  background: linear-gradient(180deg, #c0c0c0 0%, #dfdfdf 50%, #808080 100%);
+  background: #c0c0c0;
   border: 2px solid;
   border-color: #dfdfdf #808080 #808080 #dfdfdf;
   padding: 3px;
@@ -29,7 +29,7 @@ body {
 }
 
 .title-bar {
-  background: linear-gradient(90deg, #000080 0%, #1084d7 100%);
+  background: #000080;
   color: white;
   padding: 2px 2px 2px 4px;
   display: flex;
@@ -396,7 +396,7 @@ body {
 }
 
 .prank-window {
-  background: linear-gradient(180deg, #c0c0c0 0%, #dfdfdf 50%, #808080 100%);
+  background: #c0c0c0;
   border: 2px solid;
   border-color: #dfdfdf #808080 #808080 #dfdfdf;
   box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000, 1px 1px 0 #ffffff, -1px -1px 0 #000000;
@@ -406,7 +406,7 @@ body {
 }
 
 .prank-title-bar {
-  background: linear-gradient(90deg, #000080 0%, #1084d7 100%);
+  background: #000080;
   color: white;
   padding: 2px 2px 2px 4px;
   display: flex;
