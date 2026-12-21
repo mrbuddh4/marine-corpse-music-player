@@ -54,7 +54,7 @@ class WinampPlayer {
       const playlists = await response.json();
       
       // Sort albums chronologically by year (oldest to newest)
-      playlists.sort((a, b) => a.year - b.year);
+      playlists.sort((a, b) => b.year - a.year);
       const featured = playlists.find(p => p.id === 'marine-corpse-2026');
       
       this.albumSelect.innerHTML = '<option value="">Select an album...</option>';
