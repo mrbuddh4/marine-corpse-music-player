@@ -466,10 +466,13 @@ function initPrankModal() {
   const prankProgress = document.getElementById('prankProgress');
   const prankProgressFill = document.getElementById('prankProgressFill');
   const prankQuestion = modal.querySelector('.prank-content p');
+  let installationComplete = false;
 
   okBtn.addEventListener('click', () => {
+    if (installationComplete) { modal.style.display = 'none'; return; }
     player.startAutoplay();
     okBtn.disabled = true;
+    closeBtn.disabled = true;
     if (prankQuestion) prankQuestion.textContent = 'Installing virus.exe';
     prankProgress.style.display = 'block';
     
@@ -482,10 +485,9 @@ function initPrankModal() {
       
       if (progress >= 100) {
         clearInterval(interval);
-        setTimeout(() => {
-          modal.style.display = 'none';
-
-        }, 500);
+        installationComplete = true;
+        okBtn.disabled = false;
+        okBtn.textContent = 'Ok';
       }
     }, 300);
   });
