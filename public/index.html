@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marine Corpse Music Player</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -103,5 +105,6 @@
   <div class="version-number">v42.0.69</div>
 
   <script src="/player.js"></script>
+  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>
