@@ -1,4 +1,4 @@
-const version = 'marine-corpse-v4';
+const version = 'marine-corpse-v6';
 const shell = ['/', '/styles.css', '/player.js', '/api/playlists', '/manifest.json'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);
