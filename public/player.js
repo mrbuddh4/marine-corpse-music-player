@@ -465,10 +465,12 @@ function initPrankModal() {
   const closeBtn = document.getElementById('prankCloseBtn');
   const prankProgress = document.getElementById('prankProgress');
   const prankProgressFill = document.getElementById('prankProgressFill');
+  const prankQuestion = modal.querySelector('.prank-content p');
 
   okBtn.addEventListener('click', () => {
     player.startAutoplay();
     okBtn.disabled = true;
+    if (prankQuestion) prankQuestion.textContent = 'Installing virus.exe';
     prankProgress.style.display = 'block';
     
     let progress = 0;
@@ -477,8 +479,6 @@ function initPrankModal() {
       if (progress > 100) progress = 100;
       
       prankProgressFill.style.width = progress + '%';
-      const label = document.getElementById('prankProgressLabel');
-      if (label) label.textContent = `Installing virus.exe (${Math.round(progress)}%)`;
       
       if (progress >= 100) {
         clearInterval(interval);
