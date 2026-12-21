@@ -1,7 +1,7 @@
 class WinampPlayer {
   constructor() {
     this.audio = document.getElementById('audioPlayer');
-    this.audio.muted = true; // Start muted for autoplay policy
+    this.audio.muted = false;
     this.currentPlaylist = [];
     this.currentTrackIndex = 0;
     this.isPlaying = false;
@@ -17,7 +17,6 @@ class WinampPlayer {
     this.visualizerCtx = null;
     this.audioData = null; // Pre-computed frequency data
     this.lyricsRequestId = 0;
-    this.autoplayGeneration = 0;
     this.animationFrameId = null;
     
     this.initElements();
@@ -88,7 +87,7 @@ class WinampPlayer {
     this.progressBar.addEventListener('input', (e) => this.seek(e.target.value));
     
     this.audio.addEventListener('timeupdate', () => this.updateProgress());
-    this.audio.addEventListener('ended', () => this.onTrackEnd());
+    this.audio.addEventListener('ended', () => { if (this.audio.ended) this.onTrackEnd(); });
     
     // Audio event listeners
     this.audio.addEventListener('play', () => {
@@ -105,10 +104,10 @@ class WinampPlayer {
     const playlist = this.playlists.find(p => p.id === albumId);
     if (!playlist) return;
 
+    this.audio.pause();
     this.currentPlaylist = playlist.songs;
     this.currentAlbum = playlist;
     this.currentTrackIndex = 0;
-    this.autoplayGeneration++;
     this.updateSongsList();
     this.updateAlbumArt();
 
@@ -119,16 +118,11 @@ class WinampPlayer {
   }
 
   startAutoplay() {
-    const generation = this.autoplayGeneration;
-    // Play immediately - audio src is already loaded from selectAlbum
-    // Add small delay to ensure fetchPlayCount has completed
-    setTimeout(() => {
-      if (generation !== this.autoplayGeneration) return;
-      this.audio.muted = true; // Ensure muted for autoplay policy
-      this.audio.play().then(() => {
-        this.audio.muted = false; // Unmute once playing
-      }).catch(err => console.log('Autoplay error:', err.message));
-    }, 100);
+    if (!this.currentPlaylist.length || !this.audio.paused) return;
+    this.audio.muted = false;
+    this.audio.play().catch(err => {
+      if (err.name !== 'AbortError') console.log('Autoplay:', err.message);
+    });
   }
 
   updateSongsList() {
@@ -296,9 +290,15 @@ class WinampPlayer {
       this.loadTrack(0);
       this.play();
       this.updateSongsList();
-    } else {
-      // Normal - play next
+    } else if (this.currentTrackIndex < this.currentPlaylist.length - 1) {
+      // Normal playback advances until the final track, then stops.
       this.nextTrack();
+    } else {
+      this.audio.pause();
+      this.isPlaying = false;
+      this.playBtn.textContent = '▶';
+      this.updateProgress();
+      this.updateSongsList();
     }
   }
 
@@ -467,6 +467,7 @@ function initPrankModal() {
   const prankProgressFill = document.getElementById('prankProgressFill');
 
   okBtn.addEventListener('click', () => {
+    player.startAutoplay();
     okBtn.disabled = true;
     prankProgress.style.display = 'block';
     
@@ -481,22 +482,15 @@ function initPrankModal() {
         clearInterval(interval);
         setTimeout(() => {
           modal.style.display = 'none';
-          // Start autoplay after prank is dismissed
-          player.currentTrackIndex = 0;
-          player.loadTrack(0);
-          player.updateSongsList();
-          player.startAutoplay();
+
         }, 500);
       }
     }, 300);
   });
 
   closeBtn.addEventListener('click', () => {
-    modal.style.display = 'none';
-    // Start autoplay after prank is dismissed
-    player.currentTrackIndex = 0;
-    player.loadTrack(0);
-    player.updateSongsList();
     player.startAutoplay();
+    modal.style.display = 'none';
+
   });
 }
