@@ -476,6 +476,9 @@ function initPrankModal() {
         setTimeout(() => {
           modal.style.display = 'none';
           // Start autoplay after prank is dismissed
+          player.currentTrackIndex = 0;
+          player.loadTrack(0);
+          player.updateSongsList();
           player.startAutoplay();
         }, 500);
       }
@@ -485,6 +488,9 @@ function initPrankModal() {
   closeBtn.addEventListener('click', () => {
     modal.style.display = 'none';
     // Start autoplay after prank is dismissed
+    player.currentTrackIndex = 0;
+    player.loadTrack(0);
+    player.updateSongsList();
     player.startAutoplay();
   });
 }
