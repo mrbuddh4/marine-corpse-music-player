@@ -95,9 +95,9 @@
       },
       {
         "id": "song-1767028710830-0.6505141595031558",
-        "title": "Marine Corpse - Gaia Shrugged - 05 Auto-da-Fé.mp3",
+        "title": "Marine Corpse - Gaia Shrugged - 05 Auto-da-F\u00e9.mp3",
         "duration": 143,
-        "file": "/music/Gaia Shrugged/Marine Corpse - Gaia Shrugged - 05 Auto-da-Fé.mp3"
+        "file": "/music/Gaia Shrugged/Marine Corpse - Gaia Shrugged - 05 Auto-da-F\u00e9.mp3"
       },
       {
         "id": "song-1767028710832-0.9360332862184549",
@@ -194,6 +194,69 @@
         "title": "Marine Corpse - Upside Down Crossroads of AmeriKKKa - 04 Slaughtertrap.mp3",
         "duration": 286,
         "file": "/music/Upside Down Crossroads Of AmeriKKKa/Marine Corpse - Upside Down Crossroads of AmeriKKKa - 04 Slaughtertrap.mp3"
+      }
+    ]
+  },
+  {
+    "id": "marine-corpse-2026",
+    "name": "MARINE CORPSE (2026)",
+    "artist": "Marine Corpse",
+    "year": 2026,
+    "albumArt": "/images/MARINE CORPSE (2026).jpg",
+    "songs": [
+      {
+        "id": "marine-corpse-2026-01",
+        "title": "Intergalactic Slammetary",
+        "duration": 211,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 01 Intergalactic Slammetary.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-02",
+        "title": "Worker Alienation",
+        "duration": 111,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 02 Worker Alienation.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-03",
+        "title": "Sumud",
+        "duration": 220,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 03 Sumud.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-04",
+        "title": "VGNPWR 24HRS",
+        "duration": 114,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 04 VGNPWR 24HRS.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-05",
+        "title": "3rd Eyewitness",
+        "duration": 45,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 05 3rd Eyewitness.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-06",
+        "title": "Racist Hot Snakes",
+        "duration": 188,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 06 Racist Hot Snakes.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-07",
+        "title": "Poison In My Head",
+        "duration": 295,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 07 Poison in My Head.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-08",
+        "title": "MARINE CORPSE",
+        "duration": 123,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 08 MARINE CORPSE.mp3"
+      },
+      {
+        "id": "marine-corpse-2026-09",
+        "title": "Misfortunate Son",
+        "duration": 151,
+        "file": "/music/MARINE CORPSE (2026)/Marine Corpse - MARINE CORPSE (2026) - 09 Misf\u00f8rtvnate S\u00f6n.mp3"
       }
     ]
   }
