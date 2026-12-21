@@ -56,7 +56,6 @@ class WinampPlayer {
       // Sort albums chronologically by year (oldest to newest)
       playlists.sort((a, b) => a.year - b.year);
       const featured = playlists.find(p => p.id === 'marine-corpse-2026');
-      if (featured) playlists.splice(playlists.indexOf(featured), 1), playlists.unshift(featured);
       
       this.albumSelect.innerHTML = '<option value="">Select an album...</option>';
       playlists.forEach(playlist => {
@@ -70,8 +69,8 @@ class WinampPlayer {
       
       // Auto-select first album (autoplay will start after prank is dismissed)
       if (playlists.length > 0) {
-        this.albumSelect.value = playlists[0].id;
-        this.selectAlbum(playlists[0].id);
+        this.albumSelect.value = featured ? featured.id : playlists[0].id;
+        this.selectAlbum(this.albumSelect.value);
       }
     } catch (error) {
       console.error('Failed to load playlists:', error);
