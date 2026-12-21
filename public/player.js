@@ -292,9 +292,15 @@ class WinampPlayer {
       this.loadTrack(0);
       this.play();
       this.updateSongsList();
-    } else {
-      // Normal - play next
+    } else if (this.currentTrackIndex < this.currentPlaylist.length - 1) {
+      // Normal playback advances until the final track, then stops.
       this.nextTrack();
+    } else {
+      this.audio.pause();
+      this.isPlaying = false;
+      this.playBtn.textContent = '▶';
+      this.updateProgress();
+      this.updateSongsList();
     }
   }
 
