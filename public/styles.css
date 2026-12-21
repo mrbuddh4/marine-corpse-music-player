@@ -507,3 +507,6 @@ body {
   background: transparent;
   z-index: 9999;
 }
+
+/* Windows 95 interior panel finish */
+.album-display, .progress-container, .volume-container, .controls, .playlist-selector, .lyrics-title { background: #c0c0c0; }
