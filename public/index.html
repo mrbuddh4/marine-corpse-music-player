@@ -76,6 +76,7 @@
         <div class="lyrics-title">Lyrics</div>
         <div id="lyrics" class="lyrics-display">Select a song to view lyrics</div>
       </div>
+      <footer class="player-version" style="text-align:right; font-size:10px; color:#555; padding:2px 5px 1px">v42.0.69</footer>
     </div>
   </div>
 
@@ -90,10 +91,9 @@
         <button class="prank-close-btn" id="prankCloseBtn">×</button>
       </div>
       <div class="prank-content">
-        <p>Yes means no and no means yes. Do you want me to delete your hard drive?</p>
+        <p id="prankQuestion">Yes means no and no means yes. Do you want me to delete your hard drive?</p>
       </div>
       <div class="prank-progress" id="prankProgress" style="display: none;">
-        <div class="prank-progress-label" id="prankProgressLabel">Installing virus.exe</div>
         <div class="prank-progress-bar">
           <div class="prank-progress-fill" id="prankProgressFill"></div>
         </div>
@@ -104,8 +104,6 @@
     </div>
   </div>
 
-  <!-- Version Number -->
-  <div class="version-number">v42.0.69</div>
 
   <script src="/player.js"></script>
   <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=4");</script>
