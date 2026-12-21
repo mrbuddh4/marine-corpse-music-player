@@ -16,6 +16,7 @@ class WinampPlayer {
     this.visualizerCanvas = null;
     this.visualizerCtx = null;
     this.audioData = null; // Pre-computed frequency data
+    this.lyricsRequestId = 0;
     this.animationFrameId = null;
     
     this.initElements();
@@ -173,6 +174,7 @@ class WinampPlayer {
   }
 
   async loadLyrics(track) {
+    const requestId = ++this.lyricsRequestId;
     try {
       // Remove .mp3 extension from title for lyrics file lookup
       const titleWithoutExtension = track.title.replace(/\.mp3$/, '');
@@ -181,12 +183,12 @@ class WinampPlayer {
       
       if (response.ok) {
         const lyrics = await response.text();
-        this.lyricsDisplay.textContent = lyrics;
+        if (requestId === this.lyricsRequestId) this.lyricsDisplay.textContent = lyrics;
       } else {
-        this.lyricsDisplay.textContent = 'No lyrics available';
+        if (requestId === this.lyricsRequestId) this.lyricsDisplay.textContent = 'No lyrics available';
       }
     } catch (error) {
-      this.lyricsDisplay.textContent = 'No lyrics available';
+      if (requestId === this.lyricsRequestId) this.lyricsDisplay.textContent = 'No lyrics available';
     }
   }
 
