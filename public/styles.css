@@ -510,3 +510,6 @@ body {
 
 /* Windows 95 interior panel finish */
 .album-display, .progress-container, .volume-container, .controls, .playlist-selector, .lyrics-title { background: #c0c0c0; }
+
+/* Keep classic silver visible in all browser color schemes */
+.main-window,.album-display,.progress-container,.volume-container,.controls,.playlist-selector,.lyrics-title,.prank-window,.prank-content,.prank-buttons { background-color:#c0c0c0 !important; }
